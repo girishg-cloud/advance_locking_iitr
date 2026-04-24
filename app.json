@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Cycle Pool Native",
+    "slug": "cycle-pool-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F8F9FA"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.example.cyclepool"
+    },
+    "android": {
+      "package": "com.example.cyclepool",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "scheme": "cyclepool",
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Cycle Pool to use your location to find nearby cycles and track active rides."
+        }
+      ]
+    ],
+    "extra": {
+      "firebaseApiKey": "",
+      "firebaseAuthDomain": "",
+      "firebaseProjectId": "",
+      "firebaseStorageBucket": "",
+      "firebaseMessagingSenderId": "",
+      "firebaseAppId": "",
+      "googleMapsApiKey": "",
+      "eas": {
+        "projectId": "64371586-79cb-481f-8152-0ac076e2cb46"
+      }
+    }
+  }
+}
