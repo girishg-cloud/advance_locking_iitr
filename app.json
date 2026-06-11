@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "com.example.cyclepool",
+      "googleServicesFile": "./firebase/google-services.json",
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
@@ -29,6 +30,7 @@
     },
     "scheme": "cyclepool",
     "plugins": [
+      "expo-font",
       [
         "expo-location",
         {
@@ -37,13 +39,13 @@
       ]
     ],
     "extra": {
-      "firebaseApiKey": "",
-      "firebaseAuthDomain": "",
-      "firebaseProjectId": "",
-      "firebaseStorageBucket": "",
-      "firebaseMessagingSenderId": "",
-      "firebaseAppId": "",
-      "googleMapsApiKey": "",
+      "firebaseApiKey": "AIzaSyD3mQ09mwF9saHZO3iW3tSpOrD7elBmX2E",
+      "firebaseAuthDomain": "girishproject11.firebaseapp.com",
+      "firebaseProjectId": "girishproject11",
+      "firebaseStorageBucket": "girishproject11.firebasestorage.app",
+      "firebaseMessagingSenderId": "230023933994",
+      "firebaseAppId": "1:230023933994:web:445a19aa29501810035353",
+      "googleMapsApiKey": "AIzaSyD3mQ09mwF9saHZO3iW3tSpOrD7elBmX2E",
       "eas": {
         "projectId": "64371586-79cb-481f-8152-0ac076e2cb46"
       }

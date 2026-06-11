@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { COLORS, TYPO } from "../../theme/theme";
+import { formatFirebaseAuthError } from "../../utils/firebaseError";
 
 export default function Signup({ navigation }) {
   const { signup } = useAuth();
@@ -26,7 +27,8 @@ export default function Signup({ navigation }) {
     try {
       await signup(email.trim(), password, name.trim());
     } catch (error) {
-      Alert.alert("Signup failed", error.message || "Could not create account.");
+      const formatted = formatFirebaseAuthError(error, "Could not create account.");
+      Alert.alert(formatted.title, formatted.message);
     } finally {
       setLoading(false);
     }

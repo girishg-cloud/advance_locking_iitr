@@ -5,8 +5,11 @@ export default function HotspotMarker({ hotspot, onClick }) {
     <Marker
       coordinate={{ latitude: hotspot.latitude, longitude: hotspot.longitude }}
       title={hotspot.name}
-      description={`${hotspot.cycleCount || 0} cycles available`}
-      pinColor="#34A853"
+      description={`${hotspot.cycleCount || 0} cycles available${
+        hotspot.distanceMeters != null
+          ? ` · ${Math.round(hotspot.distanceMeters)}m away`
+          : ""
+      }`}
       onPress={onClick}
     />
   );

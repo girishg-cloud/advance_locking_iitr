@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { Provider as PaperProvider, MD3LightTheme } from "react-native-paper";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts, Outfit_600SemiBold } from "@expo-google-fonts/outfit";
 import { useFonts as useDmFonts, DMSans_400Regular, DMSans_500Medium } from "@expo-google-fonts/dm-sans";
@@ -14,7 +15,7 @@ import Login from "./src/components/Auth/Login";
 import Signup from "./src/components/Auth/Signup";
 import HomePage from "./src/pages/HomePage";
 import LoadingSpinner from "./src/components/shared/LoadingSpinner";
-import { COLORS } from "./src/theme/theme";
+import { COLORS, TYPO } from "./src/theme/theme";
 
 const Stack = createNativeStackNavigator();
 SplashScreen.preventAutoHideAsync();
@@ -28,6 +29,26 @@ const navTheme = {
     text: COLORS.text,
     primary: COLORS.primary,
     border: COLORS.border,
+    notification: COLORS.warning,
+  },
+};
+
+const paperTheme = {
+  ...MD3LightTheme,
+  colors: {
+    ...MD3LightTheme.colors,
+    primary: COLORS.primary,
+    background: COLORS.background,
+    surface: COLORS.card,
+    onSurface: COLORS.text,
+    outline: COLORS.border,
+    error: COLORS.danger,
+  },
+  fonts: {
+    regular: { fontFamily: TYPO.body },
+    medium: { fontFamily: TYPO.bodyMedium },
+    light: { fontFamily: TYPO.body },
+    thin: { fontFamily: TYPO.body },
   },
 };
 
@@ -76,9 +97,11 @@ export default function App() {
     <SafeAreaProvider>
       <AuthProvider>
         <RideProvider>
-          <NavigationContainer theme={navTheme}>
-            <RootNavigator />
-          </NavigationContainer>
+          <PaperProvider theme={paperTheme}>
+            <NavigationContainer theme={navTheme}>
+              <RootNavigator />
+            </NavigationContainer>
+          </PaperProvider>
         </RideProvider>
       </AuthProvider>
     </SafeAreaProvider>

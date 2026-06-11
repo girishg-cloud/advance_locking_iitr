@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { COLORS, TYPO } from "../../theme/theme";
+import { formatFirebaseAuthError } from "../../utils/firebaseError";
 
 export default function Login({ navigation }) {
   const { login } = useAuth();
@@ -19,7 +20,8 @@ export default function Login({ navigation }) {
     try {
       await login(email.trim(), password);
     } catch (error) {
-      Alert.alert("Login failed", error.message || "Invalid credentials.");
+      const formatted = formatFirebaseAuthError(error, "Invalid credentials.");
+      Alert.alert(formatted.title, formatted.message);
     } finally {
       setLoading(false);
     }

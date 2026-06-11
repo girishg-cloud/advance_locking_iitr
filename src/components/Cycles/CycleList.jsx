@@ -3,10 +3,10 @@ import CycleCard from "./CycleCard";
 import { isCycleOffline } from "../../firebase/cycles";
 import { COLORS, TYPO } from "../../theme/theme";
 
-export default function CycleList({ hotspot, cycles, onUnlock, userActiveCycle }) {
+export default function CycleList({ hotspot, cycles, onUnlock, onRide, onPark, userActiveCycle }) {
   const sorted = [...cycles].sort((a, b) => {
-    const aOffline = isCycleOffline(a) || a.status === "offline";
-    const bOffline = isCycleOffline(b) || b.status === "offline";
+    const aOffline = (isCycleOffline(a) || a.status === "offline") && !a?.espControlled;
+    const bOffline = (isCycleOffline(b) || b.status === "offline") && !b?.espControlled;
     return Number(aOffline) - Number(bOffline);
   });
 
@@ -23,7 +23,13 @@ export default function CycleList({ hotspot, cycles, onUnlock, userActiveCycle }
           keyExtractor={(item) => item.id}
           contentContainerStyle={{ gap: 10 }}
           renderItem={({ item }) => (
-            <CycleCard cycle={item} onUnlock={onUnlock} userActiveCycle={userActiveCycle} />
+            <CycleCard
+              cycle={item}
+              onUnlock={onUnlock}
+              onRide={onRide}
+              onPark={onPark}
+              userActiveCycle={userActiveCycle}
+            />
           )}
         />
       )}
